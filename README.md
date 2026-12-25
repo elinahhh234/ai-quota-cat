@@ -2,7 +2,7 @@
 
 一个放在 Windows 桌面上的小窗口，一眼看出 Claude、Codex、Antigravity 的额度用了多少、多久后重置。
 
-![左边是平时的小条，右边是展开后的卡片（图中是假数据）](screenshot.png)
+![左边是平时的小条，右边是展开后的卡片（图中是假数据）](preview.png)
 
 *A small Windows desktop widget (Chinese UI) that shows how much of your 5-hour and weekly Claude, Codex and Antigravity quota is used.*
 
