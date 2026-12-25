@@ -1,0 +1,13 @@
+# 只收下面点名的文件，其余（额度读数、窗口位置、带本机路径的快捷方式等）一律不传
+*
+!.gitignore
+!.gitattributes
+!ai_quota.ps1
+!ai_quota.py
+!test_ai_quota.py
+!说明.md
+!README.md
+!screenshot.png
+!cat*.png
+!cat.ico
+!LICENSE
