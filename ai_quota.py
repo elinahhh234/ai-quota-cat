@@ -66,18 +66,18 @@ def run(cmd, timeout):
 
 
 def when(text, now=None):
-    """'Dec 25, 5:10am' / 'Dec 30, 3pm' / '5:10am' -> 时间戳（本机时区）"""
+    """'Dec 25, 5:10am' / 'Jan 6, 2027, 3pm' / '5:10am' -> 时间戳（本机时区）"""
     now = now or dt.datetime.now()
-    m = re.search(r"(?:([A-Z][a-z]{2}) (\d+),? (?:at )?)?(\d+)(?::(\d+))?\s*([ap])m", text)
+    m = re.search(r"(?:([A-Z][a-z]{2}) (\d+)(?:, (\d{4}))?,? (?:at )?)?(\d+)(?::(\d+))?\s*([ap])m", text)
     if not m:
         return None
-    mon, day, h, mi, ap = m.groups()
+    mon, day, year, h, mi, ap = m.groups()
     t = now.replace(hour=int(h) % 12 + (12 if ap == "p" else 0), minute=int(mi or 0), second=0, microsecond=0)
     if mon:
         months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
         mo = months.index(mon) + 1
         # 没写年份：月份比现在早很多说明跨年了
-        t = dt.datetime(now.year + (mo < now.month - 6), mo, int(day), t.hour, t.minute)
+        t = dt.datetime(int(year or now.year + (mo < now.month - 6)), mo, int(day), t.hour, t.minute)
     elif t < now:
         t += dt.timedelta(days=1)
     return int(t.timestamp())

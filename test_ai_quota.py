@@ -29,7 +29,8 @@ class Parse(unittest.TestCase):
         for text, want in [("resets Dec 30, 3pm", ts(2026, 12, 30, 15)), ("Dec 26, 5:10am", ts(2026, 12, 26, 5, 10)),
                            ("Dec 26 at 5:10am", ts(2026, 12, 26, 5, 10)), ("5:10pm", ts(2026, 12, 25, 17, 10)),
                            ("5:10am", ts(2026, 12, 26, 5, 10)), ("12am", ts(2026, 12, 26, 0)),
-                           ("12:30pm", ts(2026, 12, 26, 12, 30)), ("Jan 1, 9am", ts(2027, 1, 1, 9)), ("soon", None)]:
+                           ("12:30pm", ts(2026, 12, 26, 12, 30)), ("Jan 1, 9am", ts(2027, 1, 1, 9)),
+                           ("Jan 6, 2027, 3pm", ts(2027, 1, 6, 15)), ("Jan 6, 2027 at 3:05pm", ts(2027, 1, 6, 15, 5)), ("soon", None)]:
             self.assertEqual(q.when(text, NOW), want, text)
 
     def test_claude(self):
